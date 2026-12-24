@@ -31,6 +31,13 @@ From the owner's brief: HO13 on, 20 s, one buyer and one reason each, ending on 
 |---|---|---|
 | `HO13_writing` | «أمّي لا تحبّ الكتابة» | thinks the book will stay empty |
 | `HO14_nothing` | «لا أريد شيئًا» | gives the same gifts every year |
+| `HO15_grandma` | «جدّتك تحفظ حكاياتٍ لا يعرفها غيرها» | grandchildren |
+| `HO16_calls` | «كلّ مكالمةٍ، الأسئلة نفسها» | a child living far from home |
+| `HO17_siblings` | «هديّةٌ واحدة من كلّ إخوتك» | brothers and sisters sharing a gift |
+| `HO18_ramadan` | «كيف كان رمضان في بيت أمّك؟» | a family before Ramadan; post from late January |
+| `HO19_herself` | «أولادكِ يعرفون أمّهم، فهل يعرفونكِ؟» | a mother, for herself |
+| `HO22_birthday` | «تعرف عمر أمّك، فهل تعرف حكايتها؟» | a birthday gift |
 
+- `tales.js`: the little scenes from her life, and the things that hold them (threads, candles, lanterns, phone, open book).
 - `sell.js`: the closing card and gift props. `COVER=40 sh build.sh HO13_writing` makes `HO13_writing_hookA_v1.mp4` and its cover image.
 - `node check-safe.mjs HO13_writing "1.8,6.4,18"` measures the lettering against the safe area (y 250 to 1250).

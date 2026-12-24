@@ -4,13 +4,13 @@ import { erase } from './rig.js';
 export function buy(col, o = {}) {
   return t => {
     wash(col); fx({ vig: 0.35 }); for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283 + 0.1 * Math.sin(BOIL.step * 0.5); line(BG.l, [[540 + Math.cos(a) * 270, 690 + Math.sin(a) * 290], [540 + Math.cos(a) * (i % 2 ? 380 : 440), 690 + Math.sin(a) * (i % 2 ? 390 : 450)]], lo(480 + i, { col: K.sun, w: 15, p: 1 })); }
-    erase(BG.l, rect(0, 0, W, 440)); erase(BG.l, rect(0, 960, W, H)); head(['أهدِ أمّك حكايتها'], { y: 345, size: 114, stroke: 7, t, in: 0 });
-    person(P, { kind: 'mum', x: 160, y: 1095, s: 1.2, armL: 'hip', armR: 'talk', look: 1, expr: blink(t, [1.6, 3.7], 'smile'), seed: 710 });
-    const wv = Math.floor(t * 4) % 2, k = o.kid || 'girl'; person(P, { kind: k, x: 915, y: 1095, s: k === 'son' ? 1.2 : 1.6, armL: wv ? 'wave' : 'talk', look: -1, expr: 'happy', seed: k === 'son' ? 800 : 300 });
+    erase(BG.l, rect(0, 0, W, 440)); erase(BG.l, rect(0, 960, W, H)); head([o.title || 'أهدِ أمّك حكايتها'], { y: 345, size: 114, stroke: 7, t, in: 0 });
+    person(P, { kind: 'mum', x: 160, y: 1095, s: 1.2, armL: 'hip', armR: 'talk', look: 1, expr: blink(t, [1.6, 3.7], 'smile'), seed: 710, ...o.mum });
+    const wv = Math.floor(t * 4) % 2, k = o.kid || 'girl'; person(P, { kind: k, x: 915, y: 1095, s: k === 'son' || k === 'daughter' ? 1.2 : 1.6, armL: wv ? 'wave' : 'talk', look: -1, expr: 'happy', seed: { son: 800, daughter: 600, boy: 400 }[k] || 300 });
     photoBook(540, 690, 490, 0.025 * Math.sin(on2(t) * 1.6), back(pr(t, 0.05, 0.35)));
     const b = back(pr(t, 0.5, 0.8)) * (t > 1.2 ? 1 + 0.045 * Math.max(0, Math.sin((t - 1.2) * 5.2)) : 1); if (b > 0.05) {
       const w = 330 * b, h = 70 * b, y = 1035, s = smooth([[540 - w, y - h * 0.6], [540 - w * 0.93, y - h], [540 + w * 0.93, y - h], [540 + w, y - h * 0.6], [540 + w, y + h * 0.6], [540 + w * 0.93, y + h], [540 - w * 0.93, y + h], [540 - w, y + h * 0.6]], 5);
-      part(P2, s, fo(K.sun, 490, { p: 1, gap: 7, w: 13, ang: 0.15 }), lo(491, { w: 9 })); fill(P2.f, s, fo(K.sun, 492, { p: 1, gap: 7, w: 13, ang: 1.2 })); words(TOPT, ['اطلبه الآن'], [y + 2], { size: 86, col: K.ink, stroke: 4, s: b, seed: 494 });
+      part(P2, s, fo(K.sun, 490, { p: 1, gap: 7, w: 13, ang: 0.15 }), lo(491, { w: 9 })); fill(P2.f, s, fo(K.sun, 492, { p: 1, gap: 7, w: 13, ang: 1.2 })); words(TOPT, [o.btn || 'اطلبه الآن'], [y + 2], { size: 86, col: K.ink, stroke: 4, s: b, seed: 494 });
     }
     const v = back(pr(t, 0.95, 1.2)); if (v > 0.02) { const g = TOPT.g; g.save(); g.setTransform(v, 0, 0, v, 540, 1175); g.font = "700 82px 'El Messiri'"; g.direction = 'ltr'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = g.strokeStyle = K.white; g.lineWidth = 2.5; g.fillText('hikaytomi.com', 0, 0); g.strokeText('hikaytomi.com', 0, 0); g.restore(); }
   };

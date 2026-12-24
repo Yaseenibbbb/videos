@@ -22,3 +22,15 @@ The last five have nothing to do with loss or death.
 - `crayon.js`, `gl.js`, `rig.js`, `pal.js`, `people.js`: copied from `../ad-crayon-questions`; `people.js` adds sad, crying, asleep and faceless expressions, `gl.js` keeps headlines lit when the lamp dims the room.
 - `sh sheet.sh lies "0.5,2,4"` makes a contact sheet; `sh build.sh [film …]` renders `reel-<film>.mp4`.
 - The scenes are drawn, not real customers. Say so if a caption tells one as a story.
+
+## Sales films
+
+From the owner's brief: HO13 on, 20 s, one buyer and one reason each, ending on the real cover, «اطلبه الآن» and hikaytomi.com. Never a price, shipping claim, delivery date, review or inside page.
+
+| film | hook A | buyer |
+|---|---|---|
+| `HO13_writing` | «أمّي لا تحبّ الكتابة» | thinks the book will stay empty |
+| `HO14_nothing` | «لا أريد شيئًا» | gives the same gifts every year |
+
+- `sell.js`: the closing card and gift props. `COVER=40 sh build.sh HO13_writing` makes `HO13_writing_hookA_v1.mp4` and its cover image.
+- `node check-safe.mjs HO13_writing "1.8,6.4,18"` measures the lettering against the safe area (y 250 to 1250).

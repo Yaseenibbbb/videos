@@ -26,6 +26,7 @@ const ARMS = {
   reach:  s => [[s.shW, s.sh + 6], [s.shW + 46, s.sh + 30], [s.shW + 92, s.sh + 40]],                // to the side (blocks)
   table:  s => [[s.shW, s.sh + 6], [s.shW + 12, s.sh + 54], [s.shW - 6, s.sh + 96]],                 // forearm forward onto the table
   cup:    s => [[s.shW, s.sh + 6], [s.shW + 18, s.sh + 62], [s.shW - 14, s.sh + 78]],                // holding a glass at the chest
+  push:   s => [[s.shW, s.sh + 6], [s.shW + 46, s.sh + 66], [s.shW + 88, s.sh + 146]],               // pushing something across a table
   talk:   s => [[s.shW, s.sh + 6], [s.shW + 38, s.sh + 40], [s.shW + 52, s.sh - 8]],                 // an open hand as she tells
   wave:   s => [[s.shW, s.sh + 4], [s.shW + 40, s.sh - 20], [s.shW + 48, s.sh - 76]],
 };

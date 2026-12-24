@@ -20,7 +20,7 @@ const open = async () => {
   await p.goto(url); await p.waitForFunction('window.READY', null, { timeout: 60000 }); return p;
 };
 const first = await open(), dur = await first.evaluate('window.DUR');
-if (arg('events')) fs.writeFileSync(arg('events'), JSON.stringify({ dur, ev: await first.evaluate('window.EV') }));
+if (arg('events')) { const ev = await first.evaluate('window.EV'); fs.writeFileSync(arg('events'), JSON.stringify({ dur, ...(Array.isArray(ev) ? { ev } : ev) })); };
 let jobs;
 if (arg('at')) jobs = arg('at').split(',').map(t => [+t, `s_${(+t).toFixed(2).padStart(5, '0')}.jpg`]);
 else { const a = Math.round(+arg('from', 0) * fps), b = Math.round(+arg('to', dur) * fps); jobs = []; for (let i = a; i < b; i++) jobs.push([i / fps, `f_${String(i).padStart(5, '0')}.jpg`]); }

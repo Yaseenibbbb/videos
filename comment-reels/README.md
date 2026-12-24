@@ -1,6 +1,6 @@
 # Comment reels · أسئلة للتعليقات
 
-Five crayon reels for حكاية أمي, each ending on one question that is easy to answer in the comments. No price, no voice, no music.
+Ten crayon reels for حكاية أمي, each ending on one question that is easy to answer in the comments. No price, no voice, no music.
 
 | film | hook | closing question |
 |---|---|---|
@@ -9,7 +9,15 @@ Five crayon reels for حكاية أمي, each ending on one question that is eas
 | `table` | كانت أمّك تطبخ لخمسة | ما الطبق الذي لا يطبخه أحدٌ مثلها؟ |
 | `visits` | كم زيارةً بقيت لكما معًا؟ | كم مرّةً ترى أمّك في السنة؟ |
 | `forgotten` | ما اسم والدة جدّتك؟ | أيّ حكايةٍ تعرفها عن جدّتك؟ |
+| `door` | قلتَ لها يومًا: «أكرهكِ!» | ما الكلمة التي ندمتَ أنّك قلتها لأمّك؟ |
+| `camera` | أين أمّك في الصور؟ | كم صورةً عندك مع أمّك؟ |
+| `dream` | أمّك أخفت عنك حلمًا | ماذا كانت أمّك تحلم أن تكون؟ |
+| `ask` | الكلّ يسأل أمّك | متى آخر مرّةٍ سألتَ أمّك: كيف حالكِ؟ |
+| `likeher` | «لن أصبح مثل أمّي!» | ما الذي ورثتَه عن أمّك؟ |
 
+The last five have nothing to do with loss or death.
+
+- `props.js`: bubbles, camera, photos, door, star, baby.
 - `films/<name>.js`: scenes, words and sound cues. `kit.js`: layers, headlines, washes, props, closing card, page turn.
 - `crayon.js`, `gl.js`, `rig.js`, `pal.js`, `people.js`: copied from `../ad-crayon-questions`; `people.js` adds sad, crying, asleep and faceless expressions, `gl.js` keeps headlines lit when the lamp dims the room.
 - `sh sheet.sh lies "0.5,2,4"` makes a contact sheet; `sh build.sh [film …]` renders `reel-<film>.mp4`.

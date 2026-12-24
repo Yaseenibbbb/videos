@@ -99,11 +99,13 @@ function journal(C, x, y, s, r = 0, seed = 900) {
   line(C.l, q(ellipse(2, 4, 17, 17, 20)), lo(seed + 4, { w: 5, col: K.rose }));
   line(C.l, q([[-20, -30], [22, -31]]), lo(seed + 5, { w: 7, col: K.rose }));
 }
-function sofa(front, y = 0) {
-  const s = pts => pts.map(([a, b]) => [a, b + y]);
-  if (!front) return part(BG, s(smooth([[70, 1120], [60, 880], [300, 846], [540, 858], [780, 846], [1020, 880], [1010, 1120]], 4)), fo(K.teal, 310, { p: 0.82, ang: 0.2 }), lo(311, { w: 8 }));
-  part(P, s(smooth([[60, 1085], [1020, 1085], [1026, 1168], [54, 1168]], 3)), fo(K.teal, 350, { p: 0.92, ang: 0.15 }), lo(351, { w: 8 }));
-  [[70, 1050], [1010, 1050]].forEach(([a, b], k) => part(P, s(handCircle(a, b, 74, 352 + k, 0, 28)), fo(K.teal, 354 + k, { p: 0.95 }), lo(356 + k, { w: 8 })));
+// the whole sofa stands behind the people; they sit on its cushion with their legs in front of it
+function sofa() {
+  [[130, 1200], [950, 1200]].forEach(([x, y], k) => part(BG, rect(x - 16, y, x + 16, y + 48), fo(K.brown, 340 + k, { p: 0.95, gap: 6, w: 9 }), lo(342 + k)));
+  part(BG, smooth([[70, 1080], [60, 880], [300, 846], [540, 858], [780, 846], [1020, 880], [1010, 1080]], 4), fo(K.teal, 310, { p: 0.82, ang: 0.2 }), lo(311, { w: 8 }));
+  part(BG, smooth([[96, 1110], [984, 1110], [988, 1212], [92, 1212]], 3), fo(K.teal, 350, { p: 0.95, ang: 0.1 }), lo(351, { w: 8 }));
+  [[104, 536], [544, 976]].forEach(([x0, x1], k) => part(BG, smooth([[x0, 1040], [x1, 1040], [x1 + 4, 1126], [x0 - 4, 1126]], 4), fo(K.teal, 344 + k, { p: 0.88, ang: 0.3 }), lo(346 + k, { w: 7 })));
+  [[70, 1040], [1010, 1040]].forEach(([x, y], k) => { part(BG, rect(x - 52, y, x + 52, 1212), fo(K.teal, 358 + k, { p: 0.95, ang: 1.3 }), lo(360 + k, { w: 8 })); part(BG, handCircle(x, y, 74, 352 + k, 0, 28), fo(K.teal, 354 + k, { p: 0.95 }), lo(356 + k, { w: 8 })); });
 }
 const qmark = (x, y, size, u, col, seed) => words(TOP, ['؟'], [y], { cx: x, size, s: back(u), col, stroke: size * 0.07, seed });
 const blink = (t, ts, e) => ts.some(b => t > b && t < b + 0.13) ? 'happy' : e;
@@ -199,15 +201,14 @@ const scenes = {
     }
   },
   sofa(t) {
-    wash('rose', eo(pr(t, 0.1, 0.55)), 1000); floor(K.sun, 1195, 43);
+    wash('rose', eo(pr(t, 0.1, 0.55)), 1200); floor(K.sun, 1195, 43);
     head(['الإجابات كلّها عندها'], { size: 98, y: 390, stroke: 6 });
     if (t > 1.0) head(['تنتظر من يسألها'], { size: 98, y: 525, stroke: 6, s: back(pr(t, 1.0, 1.3)), seed: 24 });
-    sofa(false);
+    sofa();
     const g = ss(pr(on2(t), 1.3, 1.95)), got = t > 1.9;
-    const m = person(P, { kind: 'oldmum', x: 300, y: 1190, s: 1.55, sit: true, armR: got ? 'cup' : 'reach', armL: got ? 'cup' : 'down', look: got ? 0 : 1, expr: got ? 'laugh' : blink(t, [0.8], 'smile'), seed: 700 });
-    const d = person(P, { kind: 'daughter', x: 785, y: 1190, s: 1.5, sit: true, armL: got ? 'down' : 'reach', armR: 'down', look: -1, expr: got ? 'happy' : 'smile', seed: 600 });
-    sofa(true);
-    const a = [d.hands.L[0] - 14, d.hands.L[1] - 24], b = [306, 1000];
+    const m = person(P, { kind: 'oldmum', x: 300, y: 1262, s: 1.55, lap: true, armR: got ? 'cup' : 'reach', armL: got ? 'cup' : 'table', look: got ? 0 : 1, expr: got ? 'laugh' : blink(t, [0.8], 'smile'), seed: 700 });
+    const d = person(P, { kind: 'daughter', x: 785, y: 1262, s: 1.5, lap: true, armL: got ? 'table' : 'reach', armR: 'table', look: -1, expr: got ? 'happy' : 'smile', seed: 600 });
+    const a = [d.hands.L[0] - 14, d.hands.L[1] - 24], b = [306, 1052];
     journal(P, lerp(a[0], b[0], g), lerp(a[1], b[1], g) - 50 * Math.sin(g * Math.PI), 1.5, -0.08 * (1 - g));
     if (got) [[130, 800, 0], [480, 780, 0.15], [545, 690, 0.3]].forEach(([x, y, k], i) => heart(P, x, y - 40 * pr(t, 1.9 + k, 3.2), 1.0 * back(pr(t, 1.95 + k, 2.2 + k)), 360 + i * 3, i === 1 ? K.sun : K.white));
   },
@@ -255,18 +256,17 @@ const scenes = {
     }
   },
   legacy(t) {
-    wash('rose', 1, 1000); floor(K.sun, 1195, 43);
+    wash('rose', 1, 1200); floor(K.sun, 1195, 43);
     head(['حكايةٌ تبقى'], { size: 118, y: 375, stroke: 7 });
     if (t > 0.6) head(['لأولادك وأحفادك'], { size: 108, y: 520, stroke: 6, s: back(pr(t, 0.6, 0.9)), seed: 29 });
-    sofa(false); const L = t > 1.2, b = k => 6 * Math.abs(Math.sin(on2(t) * 5 + k)) * (L ? 1 : 0);
-    person(P, { kind: 'son', x: 215, y: 1190 - b(0), s: 1.2, sit: true, look: 1, expr: L ? 'laugh' : 'smile', seed: 800 });
-    person(P, { kind: 'daughter', x: 865, y: 1190 - b(1), s: 1.2, sit: true, look: -1, expr: L ? 'happy' : 'smile', seed: 600 });
-    person(P, { kind: 'oldmum', x: 540, y: 1190 - b(2), s: 1.32, sit: true, armL: 'table', armR: 'table', expr: L ? 'laugh' : 'talk', seed: 700 });
-    sofa(true);
-    person(P, { kind: 'boy', x: 375, y: 1345 - b(3) * 2, s: 1.28, armR: 'reach', look: 1, expr: L ? 'laugh' : 'smile', seed: 400 });
-    person(P, { kind: 'girl', x: 712, y: 1345 - b(4) * 2, s: 1.28, armL: 'reach', look: -1, expr: L ? 'happy' : 'smile', seed: 320 });
-    journal(P, 542, 1105 - b(2), 1.35, 0.03);
-    [[150, 0.9], [360, 1.15], [735, 1.0], [940, 1.3], [645, 1.5]].forEach(([x, a], i) => heart(P, x, 760 - 50 * pr(t, a, 3.2) - (i % 2) * 40, 0.9 * back(pr(t, a, a + 0.25)), 470 + i * 3, i % 2 ? K.sun : K.white));
+    sofa(); const L = t > 1.2, b = k => 6 * Math.abs(Math.sin(on2(t) * 5 + k)) * (L ? 1 : 0);
+    person(P, { kind: 'son', x: 205, y: 1258, s: 1.28, lap: true, armL: 'table', armR: 'table', look: 1, expr: L ? 'laugh' : 'smile', seed: 800 });
+    person(P, { kind: 'daughter', x: 878, y: 1258, s: 1.28, lap: true, armL: 'table', armR: 'table', look: -1, expr: L ? 'happy' : 'smile', seed: 600 });
+    person(P, { kind: 'oldmum', x: 540, y: 1258, s: 1.42, lap: true, armL: 'table', armR: 'table', expr: L ? 'laugh' : 'talk', seed: 700 });
+    person(P, { kind: 'boy', x: 368, y: 1400 - b(3) * 2, s: 1.28, armR: 'reach', look: 1, expr: L ? 'laugh' : 'smile', seed: 400 });
+    person(P, { kind: 'girl', x: 716, y: 1400 - b(4) * 2, s: 1.28, armL: 'reach', look: -1, expr: L ? 'happy' : 'smile', seed: 320 });
+    journal(P, 542, 1075, 1.35, 0.03);
+    [[150, 0.9], [360, 1.15], [735, 1.0], [940, 1.3], [640, 1.5]].forEach(([x, a], i) => heart(P, x, 760 - 50 * pr(t, a, 3.2) - (i % 2) * 40, 0.9 * back(pr(t, a, a + 0.25)), 470 + i * 3, i % 2 ? K.sun : K.white));
   },
   cta(t) {
     wash('rose', 1, H + 60);

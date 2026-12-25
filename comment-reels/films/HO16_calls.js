@@ -2,7 +2,7 @@
 import { K, BG, P, P2, TOP, TOPT, WAX, wash, lamp, floor, head, words, person, part, line, fill, smooth, handCircle, ellipse, rect, rr, curve, clipTo, photoBook, heart, plate, steam, tear, lo, fo, blink, pr, ss, eo, back, lerp, hash, on2, fx } from '../kit.js';
 import { bubble, photo, star, cake } from '../props.js';
 import { buy, buyEv, pen, gift } from '../sell.js';
-import { LITTLE, YOUNG, MUM, GRAN, tale, phone, thread, sewingBox, openBook, writingBook, candle, lantern, bowl, table, stars, rays } from '../tales.js';
+import { LITTLE, YOUNG, MUM, GRAN, tale, phone, thread, sewingBox, writingBook, candle, lantern, bowl, table, stars, rays } from '../tales.js';
 const call = (t, o = {}) => { floor('#2f2c48', 1620, 46, 0.6); fill(BG.f, rect(556, 600, 1110, 1950), fo(o.warm || '#c9874a', 200, { p: 0.95, gap: 8, w: 14, over: 0 })); const z = []; for (let i = 0; i <= 26; i++) z.push([556 + (i % 2 ? 15 : -15), 600 + i * 52]); line(BG.l, z, lo(201, { w: 12, col: K.white, p: 1 })); for (let i = 0; i < 12; i++) line(BG.l, [[40 + 470 * hash(i * 3), 620 + 560 * hash(i * 7)], [46 + 470 * hash(i * 3), 624 + 560 * hash(i * 7)]], lo(210 + i, { w: 9, col: K.white, p: 0.85 }));
   const d = person(P, { kind: 'daughter', x: 265, y: 1730, s: 1.9, armL: 'phone', armR: 'down', look: 0.8, expr: 'smile', seed: 600, ...o.d }); const m = person(P, { ...MUM, x: 815, y: 1730, s: 1.9, armR: 'phone', armL: 'hip', look: -0.8, expr: 'smile', ...o.m }); return { d, m }; };
 const DAYS = [['السبت', 0, 2.0, 'night'], ['الأحد', 2.0, 1.45, 'plum'], ['الاثنين', 3.45, 1.6, 'teal']];

@@ -2,7 +2,7 @@
 import { K, BG, P, P2, TOP, TOPT, WAX, wash, lamp, floor, head, words, person, part, line, fill, smooth, handCircle, ellipse, rect, rr, curve, clipTo, photoBook, heart, plate, steam, tear, lo, fo, blink, pr, ss, eo, back, lerp, hash, on2, fx } from '../kit.js';
 import { bubble, photo, star, cake } from '../props.js';
 import { buy, buyEv, pen, gift } from '../sell.js';
-import { LITTLE, YOUNG, MUM, GRAN, tale, phone, thread, sewingBox, openBook, candle, lantern, bowl, table, stars, rays } from '../tales.js';
+import { LITTLE, YOUNG, MUM, GRAN, tale, phone, thread, sewingBox, candle, lantern, bowl, table, stars, rays } from '../tales.js';
 const SIB = [{ kind: 'daughter', seed: 600 }, { kind: 'son', seed: 800 }, { kind: 'girl', seed: 300 }, { kind: 'boy', seed: 400, alt: { dress: K.orange } }], HUE = [K.sky, K.leaf, K.sun, K.orange];
 const small = q => q.kind === 'girl' || q.kind === 'boy';
 const panel = () => { part(P, rr(80, 262, 1000, 1262, 60), fo('#3a2a3c', 60, { p: 1, gap: 8, w: 13 }), lo(61, { w: 9 })); part(P, rr(106, 288, 974, 1236, 42), fo('#e6ddee', 62, { p: 1, gap: 8, w: 13, over: 0 }), lo(63, { w: 5 })); part(P, rr(106, 288, 974, 412, 38), fo(K.teal, 64, { p: 1, gap: 7, w: 12, over: 0 }), lo(65, { w: 5 })); SIB.forEach((q, i) => face(170 + i * 74, 350, 34, i)); words(TOP, ['هديّة أمّي'], [354], { right: 935, size: 72, stroke: 3, still: true, seed: 70 }); };

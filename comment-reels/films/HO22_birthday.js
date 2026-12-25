@@ -2,7 +2,7 @@
 import { K, BG, P, P2, TOP, TOPT, WAX, wash, lamp, floor, head, words, person, part, line, fill, smooth, handCircle, ellipse, rect, rr, curve, clipTo, photoBook, heart, plate, steam, tear, lo, fo, blink, pr, ss, eo, back, lerp, hash, on2, fx } from '../kit.js';
 import { bubble, photo, star, cake } from '../props.js';
 import { buy, buyEv, pen, gift } from '../sell.js';
-import { LITTLE, YOUNG, MUM, GRAN, tale, phone, thread, sewingBox, openBook, candle, lantern, bowl, table, stars, rays } from '../tales.js';
+import { LITTLE, YOUNG, MUM, GRAN, tale, phone, thread, sewingBox, candle, lantern, bowl, table, stars, rays } from '../tales.js';
 const bigCake = (x, y, s, seed) => { part(P, rr(x - 330 * s, y - 190 * s, x + 330 * s, y, 26 * s), fo(K.blush, seed, { p: 1 }), lo(seed + 1, { w: 9 })); part(P, rr(x - 240 * s, y - 330 * s, x + 240 * s, y - 180 * s, 24 * s), fo(K.white, seed + 2, { p: 1 }), lo(seed + 3, { w: 9 })); [[-330, 330, -160, K.white], [-240, 240, -300, K.rose]].forEach(([a, b, h, c], k) => { const o = []; for (let i = 0; i <= 24; i++) o.push([x + lerp(a + 14, b - 14, i / 24) * s, y + (h + 15 * Math.abs(Math.sin(i * 0.785))) * s]); line(P.l, o, lo(seed + 5 + k, { w: 17, col: c, p: 1 })); }); [-240, -120, 0, 120, 240].forEach((d, i) => part(P, handCircle(x + d * s, y - 76 * s, 19 * s, seed + 8 + i, 0, 14), fo(i % 2 ? K.sun : K.rose, seed + 14 + i, { p: 1, gap: 4, w: 6 }), lo(seed + 20 + i, { w: 5 }))); };
 const C5 = [['born', 140, 800], ['kite', 335, 665], ['school', 540, 625], ['star', 745, 665], ['mother', 940, 800]];
 export default { dur: 20, amb: {}, scenes: [

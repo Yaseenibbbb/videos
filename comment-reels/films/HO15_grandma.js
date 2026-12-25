@@ -2,7 +2,7 @@
 import { K, BG, P, P2, TOP, TOPT, WAX, wash, lamp, floor, head, words, person, part, line, fill, smooth, handCircle, ellipse, rect, rr, curve, clipTo, photoBook, heart, plate, steam, tear, lo, fo, blink, pr, ss, eo, back, lerp, hash, on2, fx } from '../kit.js';
 import { bubble, photo, star, cake } from '../props.js';
 import { buy, buyEv, pen, gift } from '../sell.js';
-import { LITTLE, YOUNG, MUM, GRAN, tale, phone, thread, sewingBox, openBook, candle, lantern, bowl, table, stars, rays } from '../tales.js';
+import { LITTLE, YOUNG, MUM, GRAN, tale, phone, thread, sewingBox, writingBook, writeHand, candle, lantern, bowl, table, stars, rays } from '../tales.js';
 const COL = [K.rose, K.sun, K.leaf];
 export default { dur: 20, amb: { birds: [7.2, 11.8] }, scenes: [
   [0, t => { wash('plum'); fx({ vig: 0.45 }); head(['جدّتك تحفظ حكاياتٍ', 'لا يعرفها غيرها'], { y: 352, lh: 140, size: 106, stroke: 7 });
@@ -20,8 +20,8 @@ export default { dur: 20, amb: { birds: [7.2, 11.8] }, scenes: [
     person(P, { ...GRAN, x: 180, y: 1800, s: 1.8, armR: done ? 'up' : 'talk', look: 1, expr: done ? 'laugh' : 'smile' }); person(P, { kind: 'girl', x: 900, y: 1800 - (done ? 22 * Math.abs(Math.sin(on2(t) * 6)) : 0), s: 2.0, armL: done ? 'up' : 'cup', armR: done ? 'up' : 'cup', look: -1, expr: done ? 'laugh' : 'happy', seed: 300 });
   }, 'turn', [[0.05, 'write', { dur: 0.4 }], [0.9, 'paper', { dur: 0.35 }], ...[1.75, 2.25, 2.75].flatMap((a, i) => [[a, 'slide', { dur: 0.35, pan: (i - 1) * 0.5 }], [a + 0.4, 'thump']]), [3.1, 'pop', { hi: 1 }], [3.6, 'beat']]],
   [12.0, t => { wash('earth'); fx({ vig: 0.45 }); head(['تحكي هي،', 'وتكتب أنت'], { y: 366, lh: 146, size: 130, stroke: 8, t, in: 0 });
-    const g = person(P, { ...GRAN, x: 250, y: 1720, s: 1.95, armR: 'talk', armL: 'cup', look: 1, expr: Math.floor(t * 4) % 2 ? 'talk' : 'happy' }); person(P, { kind: 'girl', x: 805, y: 1710, s: 2.1, armL: 'cup', armR: 'cup', look: Math.floor(t * 1.4) % 2 ? -1.3 : -0.3, expr: 'smile', seed: 300 }); table(1530, K.teal); openBook(P, 805, 1480, 1, 270);
-    thread(P2, [g.head[0] + 70, g.head[1] + 40], [668, 1430], ss(pr(on2(t), 0.1, 0.8)), t, K.sun, 45, 34); tale('school', 540, 800, 168 * back(pr(t, 0.6, 0.9)), t, 404); pen(P2, 835 + 44 * Math.sin(on2(t) * 17), 1430 + 7 * Math.sin(on2(t) * 29), -0.42, 0.95, 120);
-  }, 'turn', [[0, 'write', { dur: 0.35 }], [0.15, 'slide', { dur: 0.6 }], [0.6, 'pop'], [0.9, 'scribble', { dur: 0.6, pan: 0.4 }], [1.7, 'scribble', { dur: 0.6, pan: 0.4 }], [2.3, 'scribble', { dur: 0.4, pan: 0.4 }]]],
+    const g = person(P, { ...GRAN, x: 250, y: 1720, s: 1.95, armR: 'talk', armL: 'cup', look: 1, expr: Math.floor(t * 4) % 2 ? 'talk' : 'happy' }); const T = on2(t), n = 4 * pr(T, 0.85, 2.85), kid = { kind: 'girl', x: 762, y: 1625, s: 2.1, seed: 300 }; person(P, { ...kid, armL: 'cup', armR: 'none', look: Math.floor(t * 1.4) % 2 ? -1.3 : -0.3, expr: 'smile' }); table(1530, K.teal); const nib = writingBook(P2, 750, 1530, 0.98, 1, n, 270);
+    thread(P2, [g.head[0] + 70, g.head[1] + 40], [606, 1436], ss(pr(on2(t), 0.1, 0.8)), t, K.sun, 45, 34); tale('school', 540, 800, 168 * back(pr(t, 0.6, 0.9)), t, 404); writeHand(P2, kid, nib, T, n, 38);
+  }, 'turn', [[0, 'write', { dur: 0.35 }], [0.15, 'slide', { dur: 0.6 }], [0.6, 'pop'], ...[0, 1, 2, 3].map(i => [0.85 + i * 0.5, 'scribble', { dur: 0.42, pan: 0.4 }])]],
   [15.0, buy('plum', { title: 'أهدِ جدّتك حكايتها', mum: GRAN }), 'turn', buyEv],
 ] };

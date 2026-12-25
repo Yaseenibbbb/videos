@@ -1,7 +1,7 @@
 // Shared pieces for the sales films: little scenes from her life, and the things that hold them (threads, candles, lanterns, the open book)
 import { K, BG, P, P2, person, part, line, fill, smooth, handCircle, ellipse, rect, rr, tube, curve, lo, fo, on2, back, pr, lerp, hash } from './kit.js';
 import { star, baby, cake } from './props.js';
-import { kite, window_ } from './sell.js';
+import { kite, window_, pen } from './sell.js';
 export const LITTLE = { kind: 'girl', seed: 330, alt: { dress: K.rose, hair: 'bun' } }, YOUNG = { kind: 'daughter', seed: 640, alt: { dress: K.rose } }, MUM = { kind: 'mum', seed: 710 }, GRAN = { kind: 'oldmum', seed: 740, alt: { hairC: '#c9bfbd', dress: K.teal, cardigan: K.lilac } };
 const SCENES = {
   kite: [K.sky, (x, y, r) => { const c = person(P, { ...LITTLE, x: x - r * 0.34, y: y + r * 1.25, s: r / 118, armR: 'up', expr: 'laugh' }); kite(P, x + r * 0.5, y - r * 0.36, r / 190, c.hands.R[0], c.hands.R[1], 420); }],
@@ -27,8 +27,6 @@ export function sewingBox(C, x, y, s, seed) {   // stands on y, lid up behind
   part(C, [[x - 150 * s, y - 150 * s], [x - 136 * s, y - 262 * s], [x + 136 * s, y - 262 * s], [x + 150 * s, y - 150 * s]], fo(K.blush, seed, { p: 1 }), lo(seed + 1, { w: 8 })); [[-96, K.rose], [-32, K.sun], [32, K.leaf], [96, K.lilac]].forEach(([d, c], i) => spool(C, x + d * s, y - 122 * s, s, c, seed + 4 + i * 4));
   part(C, rr(x - 158 * s, y - 158 * s, x + 158 * s, y, 18 * s), fo(K.brown, seed + 24, { p: 1 }), lo(seed + 25, { w: 9 })); part(C, smooth([[x, y - 86 * s], [x + 20 * s, y - 108 * s], [x + 40 * s, y - 86 * s], [x, y - 38 * s], [x - 40 * s, y - 86 * s], [x - 20 * s, y - 108 * s]], 4), fo(K.blush, seed + 26, { p: 1, gap: 5, w: 7 }), lo(seed + 27, { w: 5 }));
 }
-// the book open toward whoever writes in it: a plain drawing from behind, no inside page
-export function openBook(C, x, y, s, seed) { [-1, 1].forEach((d, i) => part(C, [[x, y - 56 * s], [x + d * 150 * s, y - 78 * s], [x + d * 158 * s, y + 40 * s], [x, y + 56 * s]], fo(K.blush, seed + i, { p: 1, ang: d * 0.4 }), lo(seed + 2 + i, { w: 7 }))); }
 // the open book lying toward us, being written in: cover edge, two plain pages, wax squiggles only (no real inside page). u opens it, n = lines written so far.
 // Returns the nib position on the line being written (right to left)
 export function writingBook(C, x, y, s, u, n, seed) {
@@ -38,6 +36,8 @@ export function writingBook(C, x, y, s, u, n, seed) {
   const row = (d, j, k) => { const o = [], a = d > 0 ? 176 : -28, w = [146, 138, 148, 92][j]; for (let i = 0; i <= 34 * k; i++) { const m = i / 34, X = a - w * m; o.push(q(X, -92 + j * 23 + (d > 0 ? 1 : -1) * X * 0.03 + 5.5 * Math.sin(i * 1.9 + j * 2) * (0.5 + 0.5 * hash(i + j * 40 + (d > 0 ? 0 : 900))))); } if (o.length > 1) line(C.l, o, lo(seed + 10 + j + (d > 0 ? 6 : 0), { w: 6, col: '#33506e', p: 1 })); return o.at(-1); };
   for (let j = 0; j < 4; j++) row(-1, j, 1); let nib = q(176, -92); for (let j = 0; j < 4; j++) { const k = Math.min(1, Math.max(0, n - j)); if (k > 0) nib = row(1, j, k) || nib; } return nib;
 }
+// the writer's own right arm over the book, pen in hand, following the nib
+export function writeHand(C, who, nib, t, n, len) { const q = [nib[0], nib[1] + (n > 0 && n < 4 ? 3 * Math.sin(t * 40) : 0)]; person(C, { ...who, only: 'R', armR: { to: [q[0] + 44, q[1] - 44], len, hold: () => pen(C, q[0], q[1], -0.785, 0.92, 120) } }); }
 export function candle(C, x, y, h, s, lit, t, seed, col = K.teal) {
   part(C, rect(x - 13 * s, y - h, x + 13 * s, y), fo(col, seed, { p: 1, gap: 5, w: 7 }), lo(seed + 1, { w: 5 })); line(C.l, [[x, y - h], [x, y - h - 14 * s]], lo(seed + 2, { w: 5 })); if (lit <= 0.05) return;
   const f = s * lit * (1 + 0.12 * Math.sin(on2(t) * 11 + seed)), q = y - h - 12 * s; part(C, smooth([[x + 3 * Math.sin(on2(t) * 7 + seed), q - 58 * f], [x + 19 * f, q - 18 * f], [x, q], [x - 19 * f, q - 18 * f]], 5), fo(K.sun, seed + 3, { p: 1, gap: 4, w: 7, over: 0 }), lo(seed + 4, { w: 5, col: K.orange }));

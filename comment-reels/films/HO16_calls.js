@@ -2,9 +2,9 @@
 import { K, BG, P, P2, TOP, TOPT, WAX, wash, lamp, floor, head, words, person, part, line, fill, smooth, handCircle, ellipse, rect, rr, curve, clipTo, photoBook, heart, plate, steam, tear, lo, fo, blink, pr, ss, eo, back, lerp, hash, on2, fx } from '../kit.js';
 import { bubble, photo, star, cake } from '../props.js';
 import { buy, buyEv, pen, gift } from '../sell.js';
-import { LITTLE, YOUNG, MUM, GRAN, tale, phone, thread, sewingBox, openBook, candle, lantern, bowl, table, stars, rays } from '../tales.js';
+import { LITTLE, YOUNG, MUM, GRAN, tale, phone, thread, sewingBox, openBook, writingBook, candle, lantern, bowl, table, stars, rays } from '../tales.js';
 const call = (t, o = {}) => { floor('#2f2c48', 1620, 46, 0.6); fill(BG.f, rect(556, 600, 1110, 1950), fo(o.warm || '#c9874a', 200, { p: 0.95, gap: 8, w: 14, over: 0 })); const z = []; for (let i = 0; i <= 26; i++) z.push([556 + (i % 2 ? 15 : -15), 600 + i * 52]); line(BG.l, z, lo(201, { w: 12, col: K.white, p: 1 })); for (let i = 0; i < 12; i++) line(BG.l, [[40 + 470 * hash(i * 3), 620 + 560 * hash(i * 7)], [46 + 470 * hash(i * 3), 624 + 560 * hash(i * 7)]], lo(210 + i, { w: 9, col: K.white, p: 0.85 }));
-  const d = person(P, { kind: 'daughter', x: 265, y: 1730, s: 1.9, armL: 'call', armR: 'down', look: 0.8, expr: 'smile', seed: 600, ...o.d }); phone(P, d.hands.L[0] - 40, d.hands.L[1] - 24, 0.95, 220); const m = person(P, { ...MUM, x: 815, y: 1730, s: 1.9, armR: 'call', armL: 'hip', look: -0.8, expr: 'smile', ...o.m }); phone(P, m.hands.R[0] + 40, m.hands.R[1] - 24, 0.95, 224); return { d, m }; };
+  const d = person(P, { kind: 'daughter', x: 265, y: 1730, s: 1.9, armL: 'phone', armR: 'down', look: 0.8, expr: 'smile', seed: 600, ...o.d }); const m = person(P, { ...MUM, x: 815, y: 1730, s: 1.9, armR: 'phone', armL: 'hip', look: -0.8, expr: 'smile', ...o.m }); return { d, m }; };
 const DAYS = [['السبت', 0, 2.0, 'night'], ['الأحد', 2.0, 1.45, 'plum'], ['الاثنين', 3.45, 1.6, 'teal']];
 export default { dur: 20, amb: {}, scenes: [
   [0, t => { wash('night'); fx({ vig: 0.4 }); head(['كلّ مكالمةٍ،', 'الأسئلة نفسها'], { y: 366, lh: 146, size: 126, stroke: 8 }); call(t, { d: { expr: t > 0.9 ? 'sleep' : 'smile' }, m: { expr: Math.floor(t * 4) % 2 ? 'talk' : 'smile' } });
@@ -18,8 +18,12 @@ export default { dur: 20, amb: {}, scenes: [
     if (lit) rays(P2, c.m.head[0], c.m.head[1], 150, 196, 7, 150, -2.6, -0.54); bubble(P, 480, 770, 800, 'ما أجمل يومٍ في طفولتكِ؟', back(pr(t, 0.75, 1.0)) * (1 - ss(pr(t, 2.3, 2.45))), 250, { d: -1, size: 66, h: 160 });
     tale('sea', 800, 745, 160 * back(pr(t, 2.45, 2.75)), t, 400); tale('friends', 455, 800, 130 * back(pr(t, 3.2, 3.5)), t, 404); tale('kite', 165, 760, 122 * back(pr(t, 3.8, 4.1)), t, 408);
   }, 'turn', [[0.05, 'write', { dur: 0.4 }], [0.8, 'msg', { pan: -0.4 }], [1.95, 'pop', { hi: 1, pan: 0.4 }], [2.45, 'pop', { pan: 0.4 }], [3.2, 'pop'], [3.8, 'pop', { hi: 1, pan: -0.4 }]]],
-  [12.0, t => { wash('earth'); fx({ vig: 0.45 }); lamp(560, 950, 0.65, 0.35); head(['اسألها أنت،', 'واكتب ما تحكيه'], { y: 356, lh: 138, size: 118, stroke: 7, t, in: 0 }); const d = person(P, { kind: 'daughter', x: 520, y: 1530, s: 2.05, armL: 'call', armR: 'cup', look: Math.floor(t * 1.5) % 2 ? -1 : 0.4, expr: Math.floor(t * 2) % 3 ? 'happy' : 'laugh', seed: 600 }); phone(P, d.hands.L[0] - 44, d.hands.L[1] - 26, 1.05, 220);
-    table(1250, K.rose, 420); openBook(P, 560, 1205, 1, 270); photoBook(880, 1090, 290, 0.03, back(pr(t, 0.2, 0.5))); pen(P2, 600 + 44 * Math.sin(on2(t) * 17), 1158 + 7 * Math.sin(on2(t) * 29), -0.42, 0.95, 120); tale('phone', 185, 810, 138 * back(pr(t, 0.45, 0.75)), t, 404); [0, 1].forEach(i => { const u = (t * 0.8 + i * 0.5) % 1; heart(P2, lerp(320, 420, u), 800 - 26 * Math.sin(u * 3.1), 0.7 * Math.sin(u * 3.1), 160 + i * 3); });
-  }, 'turn', [[0, 'write', { dur: 0.35 }], [0.25, 'paper', { dur: 0.3, pan: 0.4 }], [0.5, 'pop', { pan: -0.5 }], [0.8, 'scribble', { dur: 0.6 }], [1.6, 'scribble', { dur: 0.6 }], [2.25, 'scribble', { dur: 0.4 }]]],
+  [12.0, t => { wash('earth'); fx({ vig: 0.45 }); lamp(560, 950, 0.65, 0.35); head(['اسألها أنت،', 'واكتب ما تحكيه'], { y: 356, lh: 138, size: 118, stroke: 7, t, in: 0 });
+    // the closed book lands on the desk, opens, and she writes in it: one book, the pen in her hand
+    const T = on2(t), open = t > 0.85, u = open ? lerp(0.45, 1, eo(pr(T, 0.85, 1.1))) : 0, n = 4 * pr(T, 1.2, 2.95), g = { kind: 'daughter', x: 500, y: 1530, s: 2.05, seed: 600 };
+    person(P, { ...g, armL: 'phone', armR: 'none', look: 0.8, expr: Math.floor(t * 2) % 3 ? 'happy' : 'laugh' }); table(1250, K.rose, 420); let nib = [690, 1206]; if (open) { const q = writingBook(P2, lerp(500, 560, u), 1250, 1.12, u, n, 270), k = ss(pr(T, 0.95, 1.2)); nib = [lerp(690, q[0], k), lerp(1206, q[1], k) + (n > 0 && n < 4 ? 3 * Math.sin(T * 40) : 0)]; } else photoBook(462, 1112, 272, 0, back(pr(t, 0.12, 0.4)));
+    person(P2, { ...g, only: 'R', armR: { to: [nib[0] + 44, nib[1] - 44], hold: () => pen(P2, nib[0], nib[1], -0.785, 0.92, 120) } });
+    tale('phone', 185, 810, 138 * back(pr(t, 0.45, 0.75)), t, 404); [0, 1].forEach(i => { const v = (t * 0.8 + i * 0.5) % 1; heart(P2, lerp(318, 392, v), 712 - 24 * Math.sin(v * 3.1), 0.7 * Math.sin(v * 3.1), 160 + i * 3); });
+  }, 'turn', [[0, 'write', { dur: 0.35 }], [0.15, 'paper', { dur: 0.25 }], [0.36, 'thump'], [0.5, 'pop', { pan: -0.5 }], [0.86, 'page'], ...[0, 1, 2, 3].map(i => [1.17 + i * 0.45, 'scribble', { dur: 0.38, pan: 0.2 }])]],
   [15.0, buy('rose', { kid: 'daughter' }), 'turn', buyEv],
 ] };

@@ -2,7 +2,7 @@
 // tube limbs, mitten hands, bold hair shapes, front view. One function, parametric: kind × pose × expression.
 // Local coordinates: origin between the feet, y down (so the body is at negative y); o.x, o.y place the feet on the page.
 import { line, fill, dab, ellipse, handCircle, xf, smooth } from './crayon.js';
-import { part, tube, curve } from './rig.js';
+import { part, tube, curve, erase, knock } from './rig.js';
 import { PAL } from './pal.js';
 const K = PAL.crayon;
 const LW = 7;
@@ -38,6 +38,33 @@ export function person(C, o) {
   const lo = (k, e = {}) => ({ w: LW, col: K.ink, seed: sd + k, p: o.p ?? 0.95, draw: o.draw ?? 1, ...e });
   const fo = (col, k, e = {}) => ({ col, p: 0.62, gap: 10, w: 12, ang: 0.5 + (k % 3) * 0.3, seed: sd + 50 + k, over: 4, draw: o.fillDraw ?? 1, ...e });
   const R = s.R, hy = s.head;
+  // arms and mitten hands (drawn last; o.only = 'L' | 'R' draws that arm alone, to lay it over something on the table; 'none' leaves it out)
+  const skin = k => fo(K.peach, 44 + k, { p: 0.75, gap: 5, w: 7 }), sleeve = k => fo(s.cardigan || s.dress, 40 + k, { p: 0.68, gap: 8, w: 10 });
+  // a folded arm: two straight bones melted into one shape, so the elbow is round and has no seam
+  const limb = (a, b, w) => { const q = Math.atan2(b[1] - a[1], b[0] - a[0]), o = []; for (let i = 0; i <= 10; i++) o.push([b[0] + Math.cos(q - Math.PI / 2 + Math.PI * i / 10) * w, b[1] + Math.sin(q - Math.PI / 2 + Math.PI * i / 10) * w]); for (let i = 0; i <= 10; i++) o.push([a[0] + Math.cos(q + Math.PI / 2 + Math.PI * i / 10) * w, a[1] + Math.sin(q + Math.PI / 2 + Math.PI * i / 10) * w]); return o; };
+  const bones = (a, e, h, k) => { const S = [T(limb(a, e, 9)), T(limb(e, h, 9))]; S.forEach(q => { erase(C.l, q); erase(C.f, q); knock(C, q); }); S.forEach((q, i) => line(C.l, [...q, q[0], q[1]], lo(40 + k + i * 6, { w: 6 }))); [T(limb(a, e, 7)), T(limb(e, h, 7))].forEach(q => erase(C.l, q)); S.forEach((q, i) => fill(C.f, q, sleeve(k + i * 6))); };
+  const arm = (pose, side, k) => {
+    if (pose === 'none') return null;
+    if (pose === 'phone') {                                                                          // phone against the ear, the hand closed around it
+      const a = [side * (s.shW - 2), s.sh + 8], e = [side * (s.shW + 44), s.sh + 74], h = [side * (R + 16), hy + 28], c = [side * (R + 9), hy + 6], q = side * 0.14;
+      bones(a, e, h, k); const ph = (w, t, b, r) => [[-w, t], [w, t], [w, b], [-w, b]].flatMap(([x, y], i, A) => { const p = A[(i + 3) % 4], n = A[(i + 1) % 4], u = (m) => { const d = Math.hypot(m[0] - x, m[1] - y); return [x + (m[0] - x) / d * r, y + (m[1] - y) / d * r]; }; return [u(p), u(n)]; }).map(([x, y]) => [c[0] + x * Math.cos(q) - y * Math.sin(q), c[1] + x * Math.sin(q) + y * Math.cos(q)]);
+      part(C, T(ph(18, -38, 38, 7)), fo('#4d3a4a', 70 + k, { p: 1, gap: 4, w: 7 }), lo(70 + k, { w: 5 })); part(C, T(ph(12.5, -30, 28, 3)), fo(K.sky, 72 + k, { p: 1, gap: 4, w: 6, over: 0 }), null);
+      part(C, T(ellipse(h[0] - side * 3, h[1], 17, 13, 22)), skin(k), lo(44 + k, { w: 5.5 })); [-4, 4].forEach((d, i) => line(C.l, T([[h[0] - side * 18, h[1] + d], [h[0] - side * 6, h[1] + d + 1]]), lo(74 + k * 2 + i, { w: 4 })));
+      return T([h])[0];
+    }
+    if (pose.to) {                                                                                   // reach a point on the page: {to: [x, y], hold: draws what the hand holds}
+      const a = [side * (s.shW - 2), s.sh + 8], h = [(pose.to[0] - o.x) / sc * flip, (pose.to[1] - o.y) / sc], dx = h[0] - a[0], dy = h[1] - a[1], d = Math.hypot(dx, dy), l = Math.max(pose.len || 52, d / 2 + 0.5), z = Math.sqrt(l * l - d * d / 4);
+      const e = [a[0] + dx / 2 + side * Math.abs(dy) / d * z, a[1] + dy / 2 - side * Math.sign(dy) * dx / d * z]; bones(a, e, h, k); if (pose.hold) pose.hold();
+      part(C, T(ellipse(h[0], h[1], 14, 12, 20)), skin(k), lo(44 + k, { w: 5.5 })); [-4, 3].forEach((q, i) => line(C.l, T([[h[0] - side * 13, h[1] + q], [h[0] - side * 3, h[1] + q + 1]]), lo(74 + k * 2 + i, { w: 4 })));
+      return T([h])[0];
+    }
+    const pts = ARMS[pose](s).map(([x, y]) => [x * side, y]);
+    part(C, T(tube(curve(pts, 5), o.kind === 'girl' || o.kind === 'boy' ? 15 : 16)), fo(s.cardigan || s.dress, 40 + k, { p: 0.68, gap: 8, w: 10 }), lo(40 + k, { w: 6 }));
+    const h = pts.at(-1);
+    part(C, T(handCircle(h[0], h[1], 10, sd + 44 + k, 0, 18)), fo(K.peach, 44 + k, { p: 0.55, gap: 5, w: 7 }), lo(44 + k, { w: 5.5 }));
+    return T([h])[0];
+  };
+  if (o.only) return arm(o['arm' + o.only], o.only === 'L' ? -1 : 1, o.only === 'L' ? 0 : 1);
   // 1) long hair falls behind the shoulders
   if (s.hair === 'long') part(C, T(smooth([[-R - 8, hy - 10], [-R + 4, hy - R + 4], [0, hy - R - 8], [R - 4, hy - R + 4], [R + 8, hy - 10], [R + 14, s.sh + 40], [R - 10, s.sh + 52], [-R + 10, s.sh + 52], [-R - 14, s.sh + 40]], 5)), fo(s.hairC, 1, { p: 0.8 }), lo(1));
   // 2) legs and shoes
@@ -90,14 +117,7 @@ export function person(C, o) {
   else if (ex === 'laugh') part(C, T([[-17, my - 4], [17, my - 4], [12, my + 10], [0, my + 16], [-12, my + 10]]), { col: K.rose, p: 0.85, gap: 3, w: 4, over: 0.5, seed: sd + 31, draw: o.fillDraw ?? 1 }, lo(31, { w: 4.5 }), { occ: false });
   else if (ex === 'talk') part(C, T(ellipse(0, my + 2, 8, 6, 16)), { col: K.rose, p: 0.8, gap: 3, w: 4, over: 0.5, seed: sd + 32, draw: o.fillDraw ?? 1 }, lo(32, { w: 4 }), { occ: false });
   else line(C.l, T(ellipse(0, my - 3, 12, 9, 12, 0.15, Math.PI - 0.15)), lo(33, { w: 4.5 }));
-  // 7) arms (in front of the body), mitten hands
-  const arm = (pose, side, k) => {
-    const pts = ARMS[pose](s).map(([x, y]) => [x * side, y]);
-    part(C, T(tube(curve(pts, 5), o.kind === 'girl' || o.kind === 'boy' ? 15 : 16)), fo(s.cardigan || s.dress, 40 + k, { p: 0.68, gap: 8, w: 10 }), lo(40 + k, { w: 6 }));
-    const h = pts.at(-1);
-    part(C, T(handCircle(h[0], h[1], 10, sd + 44 + k, 0, 18)), fo(K.peach, 44 + k, { p: 0.55, gap: 5, w: 7 }), lo(44 + k, { w: 5.5 }));
-    return T([h])[0];
-  };
+  // 7) arms, in front of the body
   const hands = { L: arm(o.armL || 'down', -1, 0), R: arm(o.armR || 'down', 1, 1) };
   return { hands, head: T([[0, hy]])[0], R: R * sc };
 }
